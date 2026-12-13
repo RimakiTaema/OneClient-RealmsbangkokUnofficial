@@ -39,6 +39,10 @@ RealmsBangkok Client conflicts with the original OneClient menu mod and PolyPlus
 6. Launch the instance.
 7. On the main menu, select the RealmsBangkok connection option.
 
+## Downloading a Build
+
+Each push to `main` builds the Minecraft 26.3 Fabric jar in GitHub Actions. To build one on demand, open the repository's **Actions** tab, choose **Build Client Artifact**, and select **Run workflow**. After the run succeeds, download the `realmsbangkokclient-minecraft-26.3-fabric-...` artifact from the run summary. Artifacts expire after 14 days; this workflow does not create a release or publish the mod.
+
 ## Disabled PolyPlus Features
 
 Cosmetics and News are shown disabled; they cannot be activated and hovering over them explains why. No PolyPlus code is bundled and no PolyPlus data is queried.

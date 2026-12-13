@@ -1,0 +1,41 @@
+name: Build Client Artifact
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Minecraft 26.3 Fabric jar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build and collect the client jar
+        run: ./gradlew buildAndCollect --no-daemon
+
+      - name: Upload the client jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: realmsbangkokclient-minecraft-26.3-fabric-${{ github.sha }}
+          path: |
+            build/libs/**/*.jar
+            !build/libs/**/*-sources.jar
+          if-no-files-found: error
+          retention-days: 14
