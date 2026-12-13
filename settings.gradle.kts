@@ -44,4 +44,4 @@ stonecutter.create(rootProject) {
     vcsVersion = "26.3-fabric"
 }
 
-rootProject.name = "OneClient"
+rootProject.name = "RealmsBangkokClient"

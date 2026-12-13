@@ -25,7 +25,7 @@ public class MixinGui {
     /*@WrapMethod(method = "openScreen")
     *///?}
     private void oneclient$replaceScreen(Screen screen, Operation<Void> original) {
-        if (MainMenuReplacement.enabled() && oneclient$opensTitleScreen(screen)) {
+        if (oneclient$opensTitleScreen(screen)) {
             if (!MainMenuReplacement.alreadyOpen()) {
                 original.call(MainMenuReplacement.create());
             }

@@ -1,5 +1,5 @@
-mod.name = "OneClient"
-mod.id = "oneclient"
+mod.name = "RealmsBangkok Client"
+mod.id = "realmsbangkokclient"
 mod.version = "1.0.0"
 mod.group = "org.polyfrost"
 

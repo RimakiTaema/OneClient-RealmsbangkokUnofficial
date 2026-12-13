@@ -12,10 +12,12 @@ An unofficial modification of the [OneClient main menu mod](https://github.com/P
 - RealmsBangkok-themed main menu, interface and styling
 - Direct connection to the RealmsBangkok server
 - Fixed server destination, with no server selection in the client menu
-- PolyPlus features shown in the menu, grayed out and disabled
+- Cosmetics and News shown grayed out and disabled, with explanatory tooltips
 - No wardrobe (removed from this client)
 
 To play on other servers, use a separate, unmodified instance.
+
+The current logo and mod icon are clearly marked placeholders because no RealmsBangkok brand assets were supplied. Replace them with an approved client logo (transparent SVG or high-resolution PNG), matching square mod icon, and official brand colors when available.
 
 ## Requirements
 
@@ -25,7 +27,7 @@ To play on other servers, use a separate, unmodified instance.
 
 The [OneClient launcher](https://github.com/Polyfrost/OneLauncher) is the recommended way to set up the instance.
 
-RealmsBangkok Client replaces the OneClient main menu mod. Do not install both. It also should not be installed alongside PolyPlus, which includes its own copy of that menu.
+RealmsBangkok Client conflicts with the original OneClient menu mod and PolyPlus. Do not install either alongside this client.
 
 ## Installation
 
@@ -39,7 +41,7 @@ RealmsBangkok Client replaces the OneClient main menu mod. Do not install both. 
 
 ## Disabled PolyPlus Features
 
-This is a custom client, and PolyPlus features are disabled in it. They stay visible but grayed out and cannot be opened or selected. Hovering over one explains why.
+Cosmetics and News are shown disabled; they cannot be activated and hovering over them explains why. No PolyPlus code is bundled and no PolyPlus data is queried.
 
 | Feature | Tooltip |
 | --- | --- |
@@ -73,7 +75,7 @@ All RealmsBangkok-specific code and documentation were produced with AI assistan
 
 ## License
 
-<!-- TODO: state the license of the upstream mod (check its LICENSE file), add it to this repository, and link to your source code. -->
+This project retains the upstream GNU General Public License, version 3.0, in [`LICENSE.md`](LICENSE.md). The OneClient-derived source remains credited to Polyfrost; this unofficial fork is independently maintained.
 
 ## Disclaimer
 

@@ -3,14 +3,10 @@
 package org.polyfrost.oneclient.gui
 
 import net.minecraft.client.gui.screens.Screen
-import org.polyfrost.oneclient.OneClientConfig
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.platform.OneConfigScreens
 
 object MainMenuReplacement {
-    @JvmStatic
-    fun enabled(): Boolean = !OneClientConfig.useVanillaMainMenu
-
     @JvmStatic
     fun alreadyOpen(): Boolean = currentScreen() is OneClientMenuScreen
 

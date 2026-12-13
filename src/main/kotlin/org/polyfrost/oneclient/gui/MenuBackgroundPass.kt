@@ -20,9 +20,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 /*import net.minecraft.client.gui.GuiGraphics
 *///?}
 
-private val PanoramaBlackFlat = Color(0xFF11171C)
-private val PanoramaBlackGradient = Color(0xFF10161B)
-private val PanoramaGlowBlue = Color(0xFF1878F1)
+private val PanoramaBlackFlat = Color(0xFF17140F)
+private val PanoramaBlackGradient = Color(0xFF14110D)
+private val PanoramaGlowAccent = Color(0xFFD39B3F)
 
 private const val GLOW_STEPS = 12
 
@@ -85,6 +85,6 @@ private fun DrawScope.drawPanoramaOverlay() {
     for (g in GlowMask) {
         val center = Offset(size.width * g.ax, size.height * g.ay)
         val radius = size.width * g.radiusF
-        drawCircle(brush = softRadial(PanoramaGlowBlue, g.alpha, center, radius), radius = radius, center = center)
+        drawCircle(brush = softRadial(PanoramaGlowAccent, g.alpha, center, radius), radius = radius, center = center)
     }
 }

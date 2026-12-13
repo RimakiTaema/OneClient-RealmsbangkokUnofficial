@@ -42,20 +42,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.screens.TitleScreen
 //? if > 1.8.9 {
-import com.mojang.realmsclient.RealmsMainScreen
-import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
 import net.minecraft.client.gui.screens.options.OptionsScreen
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
 //?} else {
-/*import net.minecraft.client.gui.screen.menu.multiplayer.MultiplayerScreen as JoinMultiplayerScreen
+/*
 import net.minecraft.client.gui.screen.menu.options.OptionsScreen
 import net.minecraft.client.gui.screen.menu.world.SelectWorldScreen
-import net.minecraft.realms.RealmsBridge
 *///?}
-import org.polyfrost.compose.text.Font
-import org.polyfrost.oneclient.OneClientConfig
+//? if > 1.8.9 {
+import net.minecraft.client.gui.screens.ConnectScreen
+import net.minecraft.client.multiplayer.ServerData
+import net.minecraft.client.multiplayer.resolver.ServerAddress
+//?}
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.OneConfigUI
 import org.polyfrost.oneconfig.api.ui.v1.components.ControlSize
@@ -64,6 +63,7 @@ import org.polyfrost.oneconfig.api.ui.v1.components.IconButton
 import org.polyfrost.oneconfig.api.ui.v1.components.IconButtonStyle
 import org.polyfrost.oneconfig.api.ui.v1.components.Text
 import org.polyfrost.oneconfig.api.ui.v1.components.TextButton
+import org.polyfrost.oneconfig.api.ui.v1.components.TooltipBox
 import org.polyfrost.oneconfig.api.ui.v1.components.TooltipPlacement
 import org.polyfrost.oneconfig.api.ui.v1.page.PageText
 import org.polyfrost.oneconfig.api.ui.v1.page.resolve
@@ -155,16 +155,21 @@ class OneClientMenuScreen : OneConfigComposeScreen(previous = null, renderMode =
             guiScale = menuGuiScale,
             actions = MenuActions(
                 singleplayer = { MainMenuReplacement.openScreen(SelectWorldScreen(this)) },
-                multiplayer = { MainMenuReplacement.openScreen(JoinMultiplayerScreen(this)) },
-                realms = if (realmsSupported()) {
-                    {
-                        //? if > 1.8.9 {
-                        MainMenuReplacement.openScreen(RealmsMainScreen(this))
-                        //?} else {
-                        /*RealmsBridge().createMainMenuScreen(this)
-                        *///?}
-                    }
-                } else null,
+                //? if > 1.8.9 {
+                connect = {
+                    val serverData = ServerData("RealmsBangkok", SERVER_ADDRESS, ServerData.Type.OTHER)
+                    ConnectScreen.startConnecting(
+                        this,
+                        mc,
+                        ServerAddress.parseString(SERVER_ADDRESS),
+                        serverData,
+                        false,
+                        null,
+                    )
+                },
+                //?} else {
+                /*connect = {},
+                *///?}
                 settings = {
                     //? if >= 26.3 {
                     MainMenuReplacement.openScreen(OptionsScreen(this, mc.options))
@@ -175,11 +180,6 @@ class OneClientMenuScreen : OneConfigComposeScreen(previous = null, renderMode =
                     *///?}
                 },
                 mods = { OneConfigUI.open(MODS_PAGE) },
-                vanilla = {
-                    OneClientConfig.useVanillaMainMenu = true
-                    OneClientConfig.save()
-                    MainMenuReplacement.openScreen(TitleScreen())
-                },
                 //? if >= 26.3 {
                 fullscreen = {
                     mc.options.fullscreen().set(!mc.options.fullscreen().get())
@@ -198,18 +198,16 @@ class OneClientMenuScreen : OneConfigComposeScreen(previous = null, renderMode =
 
 private class MenuActions(
     val singleplayer: () -> Unit,
-    val multiplayer: () -> Unit,
-    val realms: (() -> Unit)?,
+    val connect: () -> Unit,
     val settings: () -> Unit,
     val mods: () -> Unit,
-    val vanilla: () -> Unit,
     val fullscreen: () -> Unit,
     val quit: () -> Unit,
 )
 
 private const val ASSETS = "assets/oneclient/mainmenu/"
 private const val MODS_PAGE = "oneconfig:mods"
-private const val VANILLA_MENU_LABEL = "Vanilla Main Menu"
+private const val SERVER_ADDRESS = "play.realmsbangkok.com"
 private const val BASE_WIDTH = 1240f
 private const val BASE_HEIGHT = 720f
 private const val REFERENCE_GUI_SCALE = 2f
@@ -249,22 +247,7 @@ private val MenuPixelIcons: Map<String, String> =
             "maximize-02" to "maximise",
         ).entries.associate { (name, pixel) -> "$ASSETS$name.svg" to "/assets/oneconfig/ico/minecraft/$pixel.svg" }
 
-private val Outfit: FontFamily by lazy {
-    runCatching {
-        val bytes = OneClientMenuScreen::class.java
-            .getResourceAsStream("/${ASSETS}font/Outfit-Bold.ttf")!!.use { it.readBytes() }
-        FontFamily(Font("Outfit-Bold", bytes, FontWeight.Bold))
-    }.getOrDefault(FontFamily.Default)
-}
-
 private fun mcGuiScale(): Int = Minecraft.getInstance().window.guiScale.toInt()
-
-private fun realmsSupported(): Boolean =
-    //? if > 1.8.9 {
-    runCatching { Minecraft.getInstance().allowsRealms() }.getOrDefault(false)
-    //?} else {
-    /*false
-    *///?}
 
 private fun platformLabel(): String = runCatching {
     val mcVersion = FabricLoader.getInstance()
@@ -326,18 +309,36 @@ private fun MainMenu(guiScale: Int, actions: MenuActions) {
 private fun CenterColumn(modifier: Modifier, actions: MenuActions) {
     Column(modifier = modifier.width(440.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         MainLogo()
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
         Box(contentAlignment = Alignment.Center) {
-            MenuText("ONECLIENT", 42.sp, Modifier.offset(y = 3.dp), MediaShadow, FontWeight.Bold, 2.5.sp, Outfit)
-            MenuText("ONECLIENT", 42.sp, color = OnMedia, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit)
+            MenuText("REALMSBANGKOK", 32.sp, Modifier.offset(y = 3.dp), MediaShadow, FontWeight.Bold, 1.5.sp)
+            MenuText("REALMSBANGKOK", 32.sp, color = OnMedia, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
         }
-        Spacer(Modifier.height(48.dp))
-        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            PillButton("Singleplayer", ASSETS + "user-01.svg", Modifier.fillMaxWidth(), actions.singleplayer)
-            PillButton("Multiplayer", ASSETS + "users-01.svg", Modifier.fillMaxWidth(), actions.multiplayer)
-            actions.realms?.let { realms ->
-                PillButton("Realms", ASSETS + "globe-01.svg", Modifier.fillMaxWidth(), realms)
+        MenuText("UNOFFICIAL CLIENT | LOGO PLACEHOLDER", 10.sp, color = OnMediaSecondary, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(28.dp))
+        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            PillButton(
+                "Play RealmsBangkok",
+                ASSETS + "globe-01.svg",
+                Modifier.fillMaxWidth(),
+                actions.connect,
+                style = ControlStyle.Primary,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                DisabledPill(
+                    "Cosmetics",
+                    ASSETS + "user-01.svg",
+                    "Not available: API limitations prevent the client from retrieving server cosmetics.",
+                    Modifier.weight(1f),
+                )
+                DisabledPill(
+                    "News",
+                    ASSETS + "settings-04.svg",
+                    "Not available: RealmsBangkok news cannot currently be retrieved.",
+                    Modifier.weight(1f),
+                )
             }
+            PillButton("Singleplayer", ASSETS + "user-01.svg", Modifier.fillMaxWidth(), actions.singleplayer)
             Row(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
                 PillButton("Settings", ASSETS + "settings-02.svg", Modifier.weight(1f), actions.settings)
                 PillButton("Mods", ASSETS + "settings-04.svg", Modifier.weight(1f), actions.mods)
@@ -348,18 +349,15 @@ private fun CenterColumn(modifier: Modifier, actions: MenuActions) {
 
 @Composable
 private fun MainLogo() {
-    Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
-        Icon(ASSETS + "logo.svg", MediaShadow, Modifier.size(96.dp).offset(y = 3.dp))
-        Icon(ASSETS + "logo.svg", OnMedia, Modifier.size(96.dp))
+    Box(Modifier.size(84.dp), contentAlignment = Alignment.Center) {
+        Icon(ASSETS + "logo-placeholder.svg", Color.White, Modifier.fillMaxSize())
     }
 }
 
 @Composable
 private fun WindowControls(modifier: Modifier, actions: MenuActions) {
-    val mac = remember { System.getProperty("os.name").lowercase().contains("mac") }
     Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        WindowButton(ASSETS + "minecraft-block.svg", VANILLA_MENU_LABEL, onClick = actions.vanilla)
-        if (!mac) WindowButton(ASSETS + "maximize-02.svg", PageText.translatable("options.fullscreen", "Fullscreen").resolve(), onClick = actions.fullscreen)
+        WindowButton(ASSETS + "maximize-02.svg", PageText.translatable("options.fullscreen", "Fullscreen").resolve(), onClick = actions.fullscreen)
         WindowButton(ASSETS + "x-close.svg", PageText.translatable("menu.quit", "Quit Game").resolve(), danger = true, onClick = actions.quit)
     }
 }
@@ -374,7 +372,7 @@ private fun Footer(modifier: Modifier, unscaled: (Float) -> Dp) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(ASSETS + "footer-logo.svg", OnMedia, Modifier.size(25.dp))
+            Icon(ASSETS + "footer-logo-placeholder.svg", OnMedia, Modifier.size(25.dp))
             FooterBrandText(platformLabel())
         }
         MenuText(
@@ -397,8 +395,8 @@ private fun FooterBrandText(platform: String) {
 
     Text(
         text = buildAnnotatedString {
-            withStyle(SpanStyle(color = primary, fontWeight = FontWeight.Bold, fontFamily = Outfit)) {
-                append("ONECLIENT")
+            withStyle(SpanStyle(color = primary, fontWeight = FontWeight.Bold)) {
+                append("REALMSBANGKOK")
             }
             withStyle(SpanStyle(color = secondary, fontFamily = bodyFont)) {
                 append("   ")
@@ -415,17 +413,41 @@ private fun FooterBrandText(platform: String) {
 }
 
 @Composable
-private fun PillButton(label: String, icon: String, modifier: Modifier, onClick: () -> Unit) {
+private fun PillButton(
+    label: String,
+    icon: String,
+    modifier: Modifier,
+    onClick: () -> Unit,
+    style: ControlStyle = ControlStyle.Glass,
+) {
     TextButton(
         label,
         icon,
         onClick,
         modifier,
-        style = ControlStyle.Glass,
+        style = style,
         size = MenuControlSize,
         shape = PanelShape,
         contentSpacing = 12.dp,
     )
+}
+
+@Composable
+private fun DisabledPill(label: String, icon: String, tooltip: String, modifier: Modifier) {
+    TooltipBox(text = tooltip, modifier = modifier, placement = TooltipPlacement.AboveCenter) {
+        TextButton(
+            label,
+            icon,
+            onClick = {},
+            modifier = Modifier.fillMaxWidth(),
+            style = ControlStyle.Glass,
+            size = MenuControlSize,
+            enabled = false,
+            sound = null,
+            shape = PanelShape,
+            contentSpacing = 8.dp,
+        )
+    }
 }
 
 @Composable

@@ -222,18 +222,17 @@ tasks.withType<ProcessResources>().configureEach {
     inputs.property("modName", modName)
     inputs.property("modVersion", modVersion)
     inputs.property("minorMcVersion", minecraftPredicate)
+    inputs.property("javaVersion", javaVersion)
     inputs.property("oneconfigVersion", oneconfigVersion)
     filesMatching("fabric.mod.json") {
-        if (isOrnithe) filter { line ->
-            line.replace("\"java\": \">=21\"", "\"java\": \">=25\"")
-        }
         expand(
             mapOf(
                 "mod_id" to modId,
                 "mod_name" to modName,
                 "mod_version" to modVersion,
-                "mod_description" to "The OneClient main menu, without the rest of PolyPlus",
+                "mod_description" to "An unofficial RealmsBangkok client menu for Minecraft 26.3 Fabric; not affiliated with Polyfrost or the RealmsBangkok server.",
                 "minor_mc_version" to minecraftPredicate,
+                "java_version" to javaVersion,
                 "oneconfig_version" to oneconfigVersion,
             ),
         )
