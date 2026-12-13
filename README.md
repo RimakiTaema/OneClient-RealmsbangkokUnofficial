@@ -27,25 +27,28 @@ The current logo and mod icon are clearly marked placeholders because no RealmsB
 
 The [OneClient launcher](https://github.com/Polyfrost/OneLauncher) is the recommended way to set up the instance.
 
-RealmsBangkok Client conflicts with the original OneClient menu mod and PolyPlus. Do not install either alongside this client.
+This custom OneClient fork is designed to work best with the [RealmsBangkok PolyPlus fork](https://github.com/RimakiTaema/PolyPlus-RealmsbangkokUnofficial). Install the two RealmsBangkok forks together for the recommended setup. Replace the original OneClient main menu mod and original PolyPlus mod with these customized builds; do not install duplicate original and customized copies side by side.
 
 ## Installation
 
 1. Install the [OneClient launcher](https://github.com/Polyfrost/OneLauncher).
 2. Create a dedicated Minecraft 26.3 Fabric instance for RealmsBangkok.
 3. Open the instance's `mods` folder and back it up.
-4. Remove the OneClient main menu mod and PolyPlus, if present.
-5. Add the RealmsBangkok Client `.jar`, OneConfig and Fabric Language Kotlin.
-6. Launch the instance.
+4. Remove the original OneClient main menu mod and original PolyPlus mod, if present. Keep required dependencies.
+5. Add the RealmsBangkok Client `.jar`, the [RealmsBangkok PolyPlus fork](https://github.com/RimakiTaema/PolyPlus-RealmsbangkokUnofficial) `.jar`, OneConfig and Fabric Language Kotlin.
+6. Make sure you have only one build of each mod installed; do not keep original and customized copies side by side.
+7. Launch the instance.
 7. On the main menu, select the RealmsBangkok connection option.
 
 ## Downloading a Build
 
 Each push to `main` builds the Minecraft 26.3 Fabric jar in GitHub Actions. To build one on demand, open the repository's **Actions** tab, choose **Build Client Artifact**, and select **Run workflow**. After the run succeeds, download the `realmsbangkokclient-minecraft-26.3-fabric-...` artifact from the run summary. Artifacts expire after 14 days; this workflow does not create a release or publish the mod.
 
-## Disabled PolyPlus Features
+## PolyPlus Integration
 
-Cosmetics and News are shown disabled; they cannot be activated and hovering over them explains why. No PolyPlus code is bundled and no PolyPlus data is queried.
+This custom OneClient fork is intended to be paired with the [RealmsBangkok PolyPlus fork](https://github.com/RimakiTaema/PolyPlus-RealmsbangkokUnofficial). The custom OneClient fork provides the RealmsBangkok client menu, while the PolyPlus fork supplies its companion features.
+
+The disabled Cosmetics and News entries remain unavailable when their required RealmsBangkok APIs are not accessible. Their disabled appearance and tooltips explain the limitation. Install the customized PolyPlus fork—not the original PolyPlus build—for the recommended paired setup.
 
 | Feature | Tooltip |
 | --- | --- |
@@ -73,7 +76,8 @@ All RealmsBangkok-specific code and documentation were produced with AI assistan
 ## Credits
 
 - [OneClient main menu mod](https://github.com/Polyfrost/OneClient) by [Polyfrost](https://polyfrost.org/): the original this project modifies
-- [PolyPlus](https://github.com/Polyfrost/PolyPlus) by [Polyfrost](https://polyfrost.org/): the features shown disabled in this client
+- [RealmsBangkok PolyPlus fork](https://github.com/RimakiTaema/PolyPlus-RealmsbangkokUnofficial): recommended companion mod for this custom client
+- [PolyPlus](https://github.com/Polyfrost/PolyPlus) by [Polyfrost](https://polyfrost.org/): upstream companion project
 - [OneConfig](https://modrinth.com/mod/oneconfig): configuration framework
 - [Fabric](https://fabricmc.net/): mod loader
 
