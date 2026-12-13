@@ -224,6 +224,7 @@ tasks.withType<ProcessResources>().configureEach {
     inputs.property("minorMcVersion", minecraftPredicate)
     inputs.property("javaVersion", javaVersion)
     inputs.property("oneconfigVersion", oneconfigVersion)
+    inputs.property("fabricLanguageKotlinVersion", fabricLanguageKotlinVersion)
     filesMatching("fabric.mod.json") {
         expand(
             mapOf(
@@ -234,6 +235,7 @@ tasks.withType<ProcessResources>().configureEach {
                 "minor_mc_version" to minecraftPredicate,
                 "java_version" to javaVersion,
                 "oneconfig_version" to oneconfigVersion,
+                "fabric_language_kotlin_version" to fabricLanguageKotlinVersion,
             ),
         )
     }

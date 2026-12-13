@@ -64,4 +64,6 @@ deps.fabric_api = "0.157.0+26.2"
 ["26.3"]
 mod.mc_compat = "~26.3"
 mod.mc_releases = "26.3"
-deps.fabric_api = "0.160.3+26.3"
+deps.fabric_api = "0.166.2+26.3"
+deps.fabric_language_kotlin = "1.14.4+kotlin.2.5.0"
+deps.oneconfig = "1.11.2"
